@@ -1,0 +1,235 @@
+:root {
+    /* Tipografía */
+    --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    --font-body: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
+
+    /* Colores base */
+    --color-navy: #234166;           /* Azul marino medio */
+    --color-navy-hover: #1B3352;
+    --color-navy-soft: #E8EEF5;
+
+    --color-timberland: #D89B28;     /* Amarillo estilo Timberland */
+    --color-timberland-hover: #BE841B;
+
+    --color-beige: #ECD9A3;          /* Beige intermedio entre blanco y Timberland */
+    --color-beige-hover: #E2CA85;
+
+    --color-white: #FFFFFF;          /* Blanco puro */
+    --color-border: #DFD8C5;         /* Borde sutil armonizado con el beige */
+
+    --color-black: #14171A;          /* Negro carbón */
+    --color-text-muted: #5A6577;     /* Gris pizarra */
+
+    /* Roles semánticos */
+    --bg-page: var(--color-beige);
+    --bg-surface: var(--color-white);
+    --bg-dark: var(--color-black);
+    --text-main: var(--color-black);
+    --text-secondary: var(--color-text-muted);
+    --accent-primary: var(--color-navy);
+    --accent-cta: var(--color-timberland);
+    --accent-cta-text: var(--color-black);
+}
+
+body {
+    font-family: var(--font-body); 
+    background-color: var(--bg-page);
+    color: var(--text-main);
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    flex: 1;
+    padding: 32px 16px;
+    box-sizing: border-box;
+}
+
+h1 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 800;
+    margin-top:32px;
+    margin-bottom: 32px;
+}
+
+h2 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    text-align: center;
+}
+
+article {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px #23416633;
+    padding: 16px;
+    height: 120px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.index_list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.index_list a {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    box-sizing: border-box;
+}
+
+.index_list a:hover article,
+.index_list a:focus-visible article {
+    transform: translateY(-4px);
+    border-color: var(--color-navy);
+    box-shadow: 0 8px 16px var(--color-navy-hover);
+}
+
+.index_list a:focus-visible {
+    outline: none;
+}
+
+.index_list a:active article {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px #23416633;
+}
+
+a {
+    color: var(--color-navy);
+    text-decoration: none;
+}
+
+.footer {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    padding: 8px 32px;
+    margin-top: 36px;
+
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+.footer p,
+.footer h3 {
+    margin: 0;
+}
+
+.footer_info {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.footer_github {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.footer_github a {
+    color: var(--color-white);
+}
+
+.footer_github p span {
+    font-size: x-large;
+}
+
+.footer_qr {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.footer_qr img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.footer_qr p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* Estilos para Ejercicio 1 */
+
+button {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 24px;
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 8px #23416633;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px #23416644;
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px #23416633;
+}
+
+/* Estilos para Ejercicio 2 */
+
+#counter {
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px #23416633;
+    padding: 16px;
+    height: 120px;
+    width: 40%;
+    box-sizing: border-box;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
