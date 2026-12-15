@@ -11,5 +11,5 @@ clickButton.addEventListener("click", () => {
 
 resetButton.addEventListener("click", () => {
     clicks = 0;
-    counter.textContent = clicks;
+    counter.textContent = "Clicks totales: " + clicks;
 });

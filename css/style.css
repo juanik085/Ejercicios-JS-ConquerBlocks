@@ -1,28 +1,28 @@
 :root {
-    /* Tipografía */
+    /* TIPOGRAFÍA */
     --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
     --font-body: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
 
-    /* Colores base */
-    --color-navy: #234166;           /* Azul marino medio */
+    /* COLORES BASE */
+    --color-navy: #234166;
     --color-navy-hover: #1B3352;
     --color-navy-soft: #E8EEF5;
 
-    --color-timberland: #D89B28;     /* Amarillo estilo Timberland */
+    --color-timberland: #D89B28;
     --color-timberland-hover: #BE841B;
 
-    --color-beige: #ECD9A3;          /* Beige intermedio entre blanco y Timberland */
+    --color-beige: #ECD9A3;
     --color-beige-hover: #E2CA85;
 
-    --color-white: #FFFFFF;          /* Blanco puro */
-    --color-border: #DFD8C5;         /* Borde sutil armonizado con el beige */
+    --color-white: #FFFFFF;
+    --color-border: #DFD8C5;
 
-    --color-black: #14171A;          /* Negro carbón */
-    --color-text-muted: #5A6577;     /* Gris pizarra */
+    --color-black: #14171A;
+    --color-text-muted: #5A6577;
 
-    /* Roles semánticos */
-    --bg-page: var(--color-beige);
-    --bg-surface: var(--color-white);
+    /* ROLES SEMÁNTICOS */
+    --bg-page: var(--color-white);
+    --bg-surface: var(--color-beige);
     --bg-dark: var(--color-black);
     --text-main: var(--color-black);
     --text-secondary: var(--color-text-muted);
@@ -31,8 +31,13 @@
     --accent-cta-text: var(--color-black);
 }
 
+
+/* ========================================
+   ESTILOS GENERALES
+======================================== */
+
 body {
-    font-family: var(--font-body); 
+    font-family: var(--font-body);
     background-color: var(--bg-page);
     color: var(--text-main);
 
@@ -47,9 +52,14 @@ body {
     max-width: 1100px;
     margin: 0 auto;
     flex: 1;
-    padding: 32px 16px;
+    padding: 16px 16px;
     box-sizing: border-box;
 }
+
+
+/* ========================================
+   TÍTULOS
+======================================== */
 
 h1 {
     font-family: var(--font-display);
@@ -57,7 +67,7 @@ h1 {
     text-align: center;
     font-size: 3rem;
     font-weight: 800;
-    margin-top:32px;
+    margin-top: 32px;
     margin-bottom: 32px;
 }
 
@@ -66,6 +76,57 @@ h2 {
     color: var(--color-navy);
     text-align: center;
 }
+
+
+/* ========================================
+   CABECERA Y NAVEGACIÓN
+======================================== */
+
+#header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 30px;
+    padding: 16px 16px;
+}
+
+#header h1 {
+    grid-column: 2;
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+#header a {
+    justify-self: start;
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    margin-left: 16px;
+    padding: 8px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 4px 8px #23416633;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+#header a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px #23416644;
+}
+
+#header a:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px #23416633;
+    background-color: var(--color-navy-hover);
+}
+
+
+
+/* ========================================
+   TARJETAS
+======================================== */
 
 article {
     background-color: var(--bg-surface);
@@ -84,11 +145,16 @@ article {
     transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
+
+/* ========================================
+   ÍNDICE DE EJERCICIOS
+======================================== */
+
 .index_list {
     list-style: none;
     margin: 0;
     padding: 0;
-    
+
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 16px;
@@ -119,10 +185,20 @@ article {
     box-shadow: 0 2px 4px #23416633;
 }
 
+
+/* ========================================
+   ENLACES GENERALES
+======================================== */
+
 a {
     color: var(--color-navy);
     text-decoration: none;
 }
+
+
+/* ========================================
+   FOOTER
+======================================== */
 
 .footer {
     background-color: var(--color-navy);
@@ -186,7 +262,10 @@ a {
     font-size: 1rem;
 }
 
-/* Estilos para Ejercicio 1 */
+
+/* ========================================
+   BOTONES GENERALES
+======================================== */
 
 button {
     display: block;
@@ -213,7 +292,10 @@ button:active {
     box-shadow: 0 2px 4px #23416633;
 }
 
-/* Estilos para Ejercicio 2 */
+
+/* ========================================
+   EJERCICIO 2 - CONTADOR DE CLICS
+======================================== */
 
 #counter {
     font-family: var(--font-body);
@@ -232,4 +314,88 @@ button:active {
     justify-content: center;
     align-items: center;
     text-align: center;
+}
+
+
+/* ========================================
+   EJERCICIO 3 - LISTA DINÁMICA
+======================================== */
+
+#listName {
+    font-size: 2rem;
+}
+
+#taskList {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    width: 280px;
+    margin: 0 auto;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#container ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+input {
+    box-sizing: border-box;
+    width: 320px;
+    height: 40px;
+    padding: 8px 16px;
+    font: 1 rem var(--font-body);
+    text-align: center;
+}
+
+input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.8;
+    font-style:italic;
+}
+
+#taskList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 16px auto;
+    padding: 0;
+    list-style: none;
+}
+
+#taskList li {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 260px;
+    min-height: 64px;
+    box-sizing: border-box;
+    padding: 8px;
+    margin-bottom: 16px;
+    background-color: var(--color-beige);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-black);
+    font-size: 1.2rem;
+    box-shadow: 0 3px 6px #23416622;
+}
+
+#taskList li span {
+    text-align: center;
+}
+
+#taskList li button {
+    position: absolute;
+    right: 6px;
+    margin: 0;
+    padding: 4px 8px;
+    font-size: 0.8rem;
 }

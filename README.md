@@ -42,4 +42,8 @@ Cada ejercicio dispone de su propio archivo HTML y JavaScript.
 
 El proyecto utiliza JavaScript nativo, por lo que no necesita instalar dependencias ni herramientas de compilación.
 
+<<<<<<< HEAD
 Para ejecutarlo localmente, basta con abrir `index.html` mediante un servidor local, por ejemplo, Live Server de Visual Studio Code.
+=======
+Para ejecutarlo localmente, basta con abrir `index.html` mediante un servidor local, por ejemplo, Live Server de Visual Studio Code.
+>>>>>>> 6013fcb (Resolución de ejercicio 3, html y estilos.)
