@@ -4,6 +4,10 @@ Colección de ejercicios prácticos desarrollados con **JavaScript Vanilla**, HT
 
 El proyecto reúne diferentes ejercicios para trabajar los fundamentos de JavaScript, la manipulación del DOM, los eventos, la lógica de programación y el almacenamiento de datos en el navegador.
 
+## Demo
+
+**[Ver proyecto publicado en GitHub Pages](https://juanik085.github.io/Ejercicios-JS-ConquerBlocks/)**
+
 ## Tecnologías
 
 - HTML5
@@ -14,7 +18,7 @@ El proyecto reúne diferentes ejercicios para trabajar los fundamentos de JavaSc
 ## Ejercicios
 
 | Nº | Ejercicio |
-| :-: | --- |
+| -- | --------------------------------- |
 | 01 | Cambiador de color de fondo |
 | 02 | Contador de clics |
 | 03 | Lista dinámica |
@@ -30,6 +34,7 @@ El proyecto reúne diferentes ejercicios para trabajar los fundamentos de JavaSc
 - `index.html` — Página principal con el índice de ejercicios.
 - `css/` — Hojas de estilo comunes.
 - `Ejercicios/` — Directorio que contiene los ejercicios individuales.
+- `assets/` — Recursos gráficos del proyecto.
 
 Cada ejercicio dispone de su propio archivo HTML y JavaScript.
 
@@ -38,7 +43,3 @@ Cada ejercicio dispone de su propio archivo HTML y JavaScript.
 El proyecto utiliza JavaScript nativo, por lo que no necesita instalar dependencias ni herramientas de compilación.
 
 Para ejecutarlo localmente, basta con abrir `index.html` mediante un servidor local, por ejemplo, Live Server de Visual Studio Code.
-
-## Demo
-
-Disponible próximamente mediante GitHub Pages.
