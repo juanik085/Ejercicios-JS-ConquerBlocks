@@ -164,6 +164,7 @@ a {
     align-items: center;
 
     width: 100%;
+    box-sizing: border-box;
     margin-bottom: 30px;
     padding: 16px;
 }
@@ -253,20 +254,16 @@ a {
     box-shadow: 0 2px 4px #23416633;
 }
 
-
 /* ========================================
     FOOTER
 ======================================== */
 
 .footer {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 32px;
-
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    z-index: 100;
+    flex-wrap: wrap;
+    gap: 16px;
 
     width: 100%;
     box-sizing: border-box;
@@ -278,45 +275,34 @@ a {
     margin-top: 36px;
 }
 
-.footer p,
-.footer h3 {
+.footer p {
     margin: 0;
 }
 
 .footer_info {
     display: flex;
-    align-items: center;
-    gap: 32px;
+    align-items: baseline;
+    gap: 16px;
+}
+
+.footer_info span {
+    font-size: x-large;
 }
 
 .footer_github {
     display: flex;
     align-items: center;
-    margin-left: auto;
 }
 
 .footer_github a {
-    color: var(--color-white);
+    color: var(--color-white); 
+    font-weight: bold;
+
 }
 
 .footer_github p span {
     font-size: x-large;
 }
-
-.footer_qr {
-    display: flex;
-    align-items: center;
-    text-align: center;
-    flex-shrink: 0;
-    gap: 8px;
-}
-
-.footer_qr img {
-    width: 64px;
-    height: 64px;
-    object-fit: contain;
-}
-
 
 /* ========================================
     CONTENEDOR DE EJERCICIOS
@@ -335,7 +321,6 @@ a {
     box-sizing: border-box;
     margin: 0 auto;
 }
-
 
 /* ========================================
     EJERCICIO 2 - CONTADOR DE CLICS
