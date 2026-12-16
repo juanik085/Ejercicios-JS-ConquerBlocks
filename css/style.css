@@ -40,7 +40,6 @@ body {
     font-family: var(--font-body);
     background-color: var(--bg-page);
     color: var(--text-main);
-
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -333,6 +332,7 @@ button:active {
 }
 
 #container {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -398,4 +398,42 @@ input::placeholder {
     margin: 0;
     padding: 4px 8px;
     font-size: 0.8rem;
+}
+
+/* ========================================
+   EJERCICIO 4 - BUSCADOR EN TIEMPO REAL
+======================================== */
+
+#wineList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 16px auto;
+    padding: 0;
+    list-style: none;
+}
+
+#wineList li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: min(640px, 100%);
+    height: 64px;
+    box-sizing: border-box;
+    padding: 8px 16px;
+    margin: 0;
+    background-color: var(--color-beige);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-black);
+    font-size: 1.2rem;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: 0 3px 6px #23416622;
+}
+
+#searchInput {
+    margin-bottom: 16px;
 }
