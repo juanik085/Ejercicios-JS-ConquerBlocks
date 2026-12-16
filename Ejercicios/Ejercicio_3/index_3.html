@@ -4,53 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../css/style.css">
-    
     <title>Ejercicio 3 - Lista dinámica</title>
 </head>
+
 <body>
-    <div id="header">
+
+    <header id="header">
         <a href="../../index.html">◀ Volver</a>
-        <h1>Lista dinámica</h1>
-    </div>
-    <div id="container">
+        <h1>3 - Lista dinámica</h1>
+    </header>
+
+    <main id="container">
+
         <form id="taskForm">
-            <input 
-            type="text"
-            id="taskInput"
-            placeholder="Agregar elemento a la lista"
-            >     
-            <button type="submit" id="addButton">Agregar</button>
+            <label for="taskInput">Nuevo elemento</label>
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Agregar elemento a la lista"
+            >
+
+            <button type="submit" id="addButton">
+                Agregar
+            </button>
         </form>
 
-        <h2 id="listName">Elementos de la lista:</h2>
-        
-        <ul id="taskList">
-        </ul>
-    </div>
-        
-    <script src="./script_3.js"></script>
-  
+        <section aria-labelledby="listName">
+            <h2 id="listName">Elementos de la lista:</h2>
+
+            <ul id="taskList"></ul>
+        </section>
+
+    </main>
+
     <footer class="footer">
+
         <div class="footer_info">
             <h3>&copy; FigueDev</h3>
             <p>Desarrollador Full Stack en formación</p>
         </div>
-    
+
         <div class="footer_github">
             <p>
                 Visita mi perfil de GitHub
-                <a  href="https://github.com/juanik085" 
-                target="_blank" 
-                rel="noopener noreferrer">
-                <span>AQUÍ</span>
+                <a href="https://github.com/juanik085"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <span>AQUÍ</span>
                 </a>
                 o escanea el código QR:
             </p>
         </div>
-    
+
         <div class="footer_qr">
-            <img src="../../assets/github.com_juanik085.png" alt="Código QR para visitar mi perfil de GitHub">
+            <img
+                src="../../assets/github.com_juanik085.png"
+                alt="Código QR para visitar mi perfil de GitHub"
+            >
         </div>
+
     </footer>
+
+    <script src="./script_3.js"></script>
+
 </body>
 </html>

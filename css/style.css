@@ -1,9 +1,13 @@
+/* ========================================
+    VARIABLES Y PALETA DE COLORES
+======================================== */
+
 :root {
-    /* TIPOGRAFÍA */
+    /* Tipografía */
     --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
     --font-body: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
 
-    /* COLORES BASE */
+    /* Colores base */
     --color-navy: #234166;
     --color-navy-hover: #1B3352;
     --color-navy-soft: #E8EEF5;
@@ -20,12 +24,14 @@
     --color-black: #14171A;
     --color-text-muted: #5A6577;
 
-    /* ROLES SEMÁNTICOS */
+    /* Roles semánticos */
     --bg-page: var(--color-white);
     --bg-surface: var(--color-beige);
     --bg-dark: var(--color-black);
+
     --text-main: var(--color-black);
     --text-secondary: var(--color-text-muted);
+
     --accent-primary: var(--color-navy);
     --accent-cta: var(--color-timberland);
     --accent-cta-text: var(--color-black);
@@ -33,15 +39,17 @@
 
 
 /* ========================================
-   ESTILOS GENERALES
+    ESTILOS GENERALES
 ======================================== */
 
 body {
     font-family: var(--font-body);
     background-color: var(--bg-page);
     color: var(--text-main);
+
     display: flex;
     flex-direction: column;
+
     min-height: 100vh;
     margin: 0;
 }
@@ -50,14 +58,14 @@ body {
     width: 90%;
     max-width: 1100px;
     margin: 0 auto;
-    flex: 1;
-    padding: 16px 16px;
+    padding: 16px;
     box-sizing: border-box;
+    flex: 1;
 }
 
 
 /* ========================================
-   TÍTULOS
+    TÍTULOS
 ======================================== */
 
 h1 {
@@ -66,8 +74,7 @@ h1 {
     text-align: center;
     font-size: 3rem;
     font-weight: 800;
-    margin-top: 32px;
-    margin-bottom: 32px;
+    margin: 32px 0;
 }
 
 h2 {
@@ -78,16 +85,87 @@ h2 {
 
 
 /* ========================================
-   CABECERA Y NAVEGACIÓN
+    COMPONENTES REUTILIZABLES
+======================================== */
+
+/* Tarjetas */
+
+.card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px #23416633;
+    box-sizing: border-box;
+}
+
+/* Campos de entrada */
+
+input {
+    width: 320px;
+    height: 40px;
+    padding: 8px 16px;
+    box-sizing: border-box;
+    font: 1rem var(--font-body);
+    text-align: center;
+}
+
+input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.8;
+    font-style: italic;
+}
+
+/* Botones */
+
+button {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 24px;
+
+    background-color: var(--color-navy);
+    color: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+
+    font-family: var(--font-body);
+    font-size: 1rem;
+    cursor: pointer;
+
+    box-shadow: 0 4px 8px #23416633;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px #23416644;
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px #23416633;
+}
+
+/* Enlaces */
+
+a {
+    color: var(--color-navy);
+    text-decoration: none;
+}
+
+
+/* ========================================
+    CABECERA Y NAVEGACIÓN
 ======================================== */
 
 #header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
+
     width: 100%;
     margin-bottom: 30px;
-    padding: 16px 16px;
+    padding: 16px;
 }
 
 #header h1 {
@@ -99,13 +177,16 @@ h2 {
 
 #header a {
     justify-self: start;
+
     background-color: var(--color-navy);
     color: var(--color-white);
+
     margin-left: 16px;
-    padding: 8px 8px;
+    padding: 8px;
+
     border: 1px solid var(--color-border);
     border-radius: 8px;
-    text-decoration: none;
+
     box-shadow: 0 4px 8px #23416633;
     transition: transform 180ms ease, box-shadow 180ms ease;
 }
@@ -122,19 +203,31 @@ h2 {
 }
 
 
-
 /* ========================================
-   TARJETAS
+    ÍNDICE DE EJERCICIOS
 ======================================== */
 
-article {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    box-shadow: 0px 4px 8px #23416633;
-    padding: 16px;
-    height: 120px;
+.index_list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    align-items: stretch;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.index_list a {
+    display: block;
+    height: 100%;
+    color: inherit;
     box-sizing: border-box;
+}
+
+.index_list .card {
+    height: 120px;
+    padding: 16px;
 
     display: flex;
     align-items: center;
@@ -144,67 +237,28 @@ article {
     transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
-
-/* ========================================
-   ÍNDICE DE EJERCICIOS
-======================================== */
-
-.index_list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
-    align-items: stretch;
-}
-
-.index_list a {
-    display: block;
-    height: 100%;
-    text-decoration: none;
-    color: inherit;
-    box-sizing: border-box;
-}
-
-.index_list a:hover article,
-.index_list a:focus-visible article {
+.index_list a:hover .card,
+.index_list a:focus-visible .card {
     transform: translateY(-4px);
     border-color: var(--color-navy);
-    box-shadow: 0 8px 16px var(--color-navy-hover);
+    box-shadow: 0 8px 16px #23416644;
 }
 
 .index_list a:focus-visible {
     outline: none;
 }
 
-.index_list a:active article {
+.index_list a:active .card {
     transform: translateY(1px);
     box-shadow: 0 2px 4px #23416633;
 }
 
 
 /* ========================================
-   ENLACES GENERALES
-======================================== */
-
-a {
-    color: var(--color-navy);
-    text-decoration: none;
-}
-
-
-/* ========================================
-   FOOTER
+    FOOTER
 ======================================== */
 
 .footer {
-    background-color: var(--color-navy);
-    color: var(--color-white);
-    padding: 8px 32px;
-    margin-top: 36px;
-
     display: flex;
     align-items: center;
     gap: 32px;
@@ -212,9 +266,16 @@ a {
     position: fixed;
     bottom: 0;
     left: 0;
+    z-index: 100;
+
     width: 100%;
     box-sizing: border-box;
-    z-index: 100;
+
+    background-color: var(--color-navy);
+    color: var(--color-white);
+
+    padding: 8px 32px;
+    margin-top: 36px;
 }
 
 .footer p,
@@ -256,64 +317,45 @@ a {
     object-fit: contain;
 }
 
-.footer_qr p {
-    margin: 0;
-    font-size: 1rem;
-}
-
 
 /* ========================================
-   BOTONES GENERALES
+    CONTENEDOR DE EJERCICIOS
 ======================================== */
 
-button {
-    display: block;
-    margin: 20px auto;
-    padding: 12px 24px;
-    background-color: var(--color-navy);
-    color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    font-family: var(--font-body);
-    font-size: 1rem;
-    cursor: pointer;
-    box-shadow: 0 4px 8px #23416633;
-    transition: transform 180ms ease, box-shadow 180ms ease;
+#container {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 16px #23416644;
-}
-
-button:active {
-    transform: translateY(1px);
-    box-shadow: 0 2px 4px #23416633;
+#container .card {
+    width: 320px;
+    box-sizing: border-box;
+    margin: 0 auto;
 }
 
 
 /* ========================================
-   EJERCICIO 2 - CONTADOR DE CLICS
+    EJERCICIO 2 - CONTADOR DE CLICS
 ======================================== */
 
 #counter {
+    width: 40%;
+    height: 120px;
+    margin: 0 auto;
+    padding: 16px;
+
     font-family: var(--font-body);
     font-size: 1.5rem;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    box-shadow: 0px 4px 8px #23416633;
-    padding: 16px;
-    height: 120px;
-    width: 40%;
-    box-sizing: border-box;
-    margin: 0 auto;
 
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
 }
+
 
 
 /* ========================================
@@ -325,83 +367,61 @@ button:active {
 }
 
 #taskList {
-    font-family: var(--font-body);
-    font-size: 1rem;
-    width: 280px;
-    margin: 0 auto;
-}
-
-#container {
-    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-}
 
-#container ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    width: 100%;
-}
-
-input {
-    box-sizing: border-box;
-    width: 320px;
-    height: 40px;
-    padding: 8px 16px;
-    font: 1 rem var(--font-body);
-    text-align: center;
-}
-
-input::placeholder {
-    color: var(--color-text-muted);
-    opacity: 0.8;
-    font-style:italic;
-}
-
-#taskList {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     width: 100%;
     margin: 16px auto;
     padding: 0;
+
     list-style: none;
+    font-family: var(--font-body);
+    font-size: 1rem;
 }
 
 #taskList li {
     position: relative;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     width: 260px;
     min-height: 64px;
-    box-sizing: border-box;
+
     padding: 8px;
     margin-bottom: 16px;
+
     background-color: var(--color-beige);
     border: 1px solid var(--color-border);
     border-radius: 8px;
+
     color: var(--color-black);
     font-size: 1.2rem;
-    box-shadow: 0 3px 6px #23416622;
-}
 
-#taskList li span {
-    text-align: center;
+    box-shadow: 0 3px 6px #23416622;
 }
 
 #taskList li button {
     position: absolute;
     right: 6px;
+
     margin: 0;
     padding: 4px 8px;
+
     font-size: 0.8rem;
 }
 
+#taskForm label {
+    display: block;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+
 /* ========================================
-   EJERCICIO 4 - BUSCADOR EN TIEMPO REAL
+    EJERCICIO 4 - BUSCADOR EN TIEMPO REAL
 ======================================== */
 
 #wineList {
@@ -409,9 +429,11 @@ input::placeholder {
     flex-direction: column;
     align-items: center;
     gap: 8px;
+
     width: 100%;
     margin: 16px auto;
     padding: 0;
+
     list-style: none;
 }
 
@@ -419,21 +441,25 @@ input::placeholder {
     display: flex;
     justify-content: center;
     align-items: center;
+
     width: min(640px, 100%);
     height: 64px;
     box-sizing: border-box;
+
     padding: 8px 16px;
-    margin: 0;
+
     background-color: var(--color-beige);
     border: 1px solid var(--color-border);
     border-radius: 8px;
+
     color: var(--color-black);
     font-size: 1.2rem;
     line-height: 1.2;
     text-align: center;
+
     box-shadow: 0 3px 6px #23416622;
 }
 
 #searchInput {
-    margin-bottom: 16px;
+    margin: 16px;
 }

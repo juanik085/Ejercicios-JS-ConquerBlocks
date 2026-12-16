@@ -4,39 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../css/style.css">
-    
-    <title>Ejercicio 2 - Contador de clicks</title>
+    <title>Ejercicio 2 - Contador de clics</title>
 </head>
+
 <body>
-    <div id="header">
+
+    <header id="header">
         <a href="../../index.html">◀ Volver</a>
-        <h1>Contador de clicks</h1>
-    </div>
-    <article id="counter">Clicks totales: 0</article>
-    <button id="click-button">¡Suma un click!</button>
-    <button id="reset-button">Reiniciar clicks</button>
-    <script src="./script_2.js"></script>
+        <h1>2 - Contador de clics</h1>
+    </header>
+
+    <main id="container">
+        <article class="card">
+            <output id="counter" aria-live="polite">Clicks totales: 0</output>
+            
+            <button type="button" id="click-button">
+                ¡Suma un click!
+            </button>
+            
+            <button type="button" id="reset-button">
+                Reiniciar clicks
+            </button>
+        </article>
+    </main>
+
     <footer class="footer">
+
         <div class="footer_info">
             <h3>&copy; FigueDev</h3>
             <p>Desarrollador Full Stack en formación</p>
         </div>
-    
+
         <div class="footer_github">
             <p>
                 Visita mi perfil de GitHub
-                <a  href="https://github.com/juanik085" 
-                target="_blank" 
-                rel="noopener noreferrer">
-                <span>AQUÍ</span>
+                <a href="https://github.com/juanik085"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <span>AQUÍ</span>
                 </a>
                 o escanea el código QR:
             </p>
         </div>
-    
+
         <div class="footer_qr">
-            <img src="../../assets/github.com_juanik085.png" alt="Código QR para visitar mi perfil de GitHub">
+            <img
+                src="../../assets/github.com_juanik085.png"
+                alt="Código QR para visitar mi perfil de GitHub"
+            >
         </div>
+
     </footer>
+
+    <script src="./script_2.js"></script>
+
 </body>
 </html>
