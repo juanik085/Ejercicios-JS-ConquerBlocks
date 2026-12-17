@@ -13,9 +13,46 @@
         <a href="../../index.html">◀ Volver</a>
         <h1>5 - Calculadora sencilla</h1>
     </header>
-
+    
     <main id="container">
 
+        <section class="calculator">
+
+            <div class="calc_display">
+                <output class="calc_result" id="resultDisplay">
+
+                </output>
+            </div>
+
+            <div class="calc_buttons">
+
+                <button type="button" class="reset" id="resetButton">RESET</button>
+                <button type="button" class="delete" id="deleteButton">C</button>
+                <button type="button" class="operation" data-operation="/">/</button>
+
+                <button type="button" data-number="7">7</button>
+                <button type="button" data-number="8">8</button>
+                <button type="button" data-number="9">9</button>
+                <button type="button" class="operation" data-operation="*">X</button>
+
+                <button type="button" data-number="4">4</button>
+                <button type="button" data-number="5">5</button>
+                <button type="button" data-number="6">6</button>
+                <button type="button" class="operation" data-operation="-">-</button>
+
+                <button type="button" data-number="1">1</button>
+                <button type="button" data-number="2">2</button>
+                <button type="button" data-number="3">3</button>
+                <button type="button" class="operation" data-operation="+">+</button>
+
+                <button type="button" class="zero" data-number="0">0</button>
+                <button type="button" data-number=".">.</button>
+                <button type="button" class="equal" id="equalButton">=</button>
+
+            </div>
+
+        </section>
+        
     </main>
 
     <footer class="footer">
