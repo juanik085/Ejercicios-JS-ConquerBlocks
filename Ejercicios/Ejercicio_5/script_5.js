@@ -24,6 +24,8 @@ function mostrarPantalla(texto = actual) {
     pantalla.textContent = texto;
 }
 
+mostrarPantalla();
+
 
 // REINICIAR CALCULADORA
 
