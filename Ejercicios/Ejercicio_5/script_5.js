@@ -15,11 +15,15 @@ let reiniciar = false;
 // MOSTRAR EN PANTALLA
 
 function mostrarPantalla(texto = actual) {
-    if (!operador) texto = actual;
+    let op = operador;
 
-    else if (reiniciar) texto = anterior + " " + operador;
+    if (op === "*") op = "x";
 
-    else texto = anterior + " " + operador + " " + actual;
+    if (!op) texto = actual;
+
+    else if (reiniciar) texto = anterior + " " + op;
+
+    else texto = anterior + " " + op + " " + actual;
 
     pantalla.textContent = texto;
 }
