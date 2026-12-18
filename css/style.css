@@ -137,6 +137,10 @@ button {
     transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
+button[hidden] {
+    display:none;
+}
+
 button:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 16px #23416644;
@@ -481,13 +485,6 @@ a {
     box-sizing: border-box;
 }
 
-.calc_operation {
-    min-height: 24px;
-    color: var(--color-text-muted);
-    font-size: 16px;
-    text-align: right;
-}
-
 .calc_result {
     display: block;
     color: var(--color-black);
@@ -536,4 +533,141 @@ a {
 .calc_buttons .equal {
     background-color: var(--color-timberland);
     color: var(--color-black);
+}
+
+
+/* ========================================
+    EJERCICIO 6 - TEMPORIZADOR
+======================================== */
+
+/* CONTENEDOR */
+
+.temporizador {
+    width: 336px;
+    padding: 24px;
+    background-color: var(--color-navy);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 16px #23416644;
+    box-sizing: border-box;
+}
+
+/* PANTALLA */
+
+.temp_display {
+    display: flex;
+    justify-content: center;
+    font-size: 32px;
+    text-align: center;
+    padding: 16px;
+    margin-bottom: 16px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.temp_time {
+    display: flex;
+    color: var(--color-black);
+    text-align: center;
+}
+
+/* TECLADO */
+
+.temp_buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.temp_buttons button {
+    background-color: var(--color-timberland);
+    width: 100%;
+    height: 56px;
+    margin: 0;
+    padding: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+    EJERCICIO 7 - GENERADOR DE CONTRASEÑAS
+======================================== */
+
+/* CONTENEDOR */
+
+.generador {
+    width: 336px;
+    padding: 24px;
+    background-color: var(--color-navy);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 16px #23416644;
+    box-sizing: border-box;
+}
+
+.gen_options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.gen_options label {
+    margin-top: 16px;
+    text-align: center;
+    font-size: large;
+    font-weight: bold;
+    color: var(--color-white);
+}
+
+#longitud {
+    display: block;
+    margin: 8px;
+}
+
+/* PANTALLA */
+
+.gen_display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+
+    font-size: 16px;
+    text-align: center;
+    padding: 16px;
+    margin-bottom: 16px;
+
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+#password {
+    display: block;
+    width: 100%;
+    color: var(--color-black);
+    text-align: center;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+/* TECLADO */
+
+.generador button {
+    background-color: var(--color-timberland);
+    width: 100%;
+    height: 56px;
+    margin: 8px 0;
+    padding: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    box-sizing: border-box;
 }
