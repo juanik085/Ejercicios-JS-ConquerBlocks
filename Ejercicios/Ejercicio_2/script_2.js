@@ -5,7 +5,7 @@ const resetButton = document.getElementById("reset-button")
 const counter = document.getElementById("counter")
 
 clickButton.addEventListener("click", () => {
-    clicks ++;
+    clicks++;
     counter.textContent = "Clicks totales: " + clicks;
 });
 

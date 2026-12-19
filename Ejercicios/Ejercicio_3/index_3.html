@@ -14,26 +14,39 @@
         <h1>3 - Lista dinámica</h1>
     </header>
 
-    <main id="container">
+    <main class="container">
 
-        <form id="taskForm">
-            <label for="taskInput">Nuevo elemento</label>
+        <section class="panel lista-dinamica">
 
-            <input
-                type="text"
-                id="taskInput"
-                placeholder="Agregar elemento a la lista"
-            >
+            <form id="taskForm">
 
-            <button type="submit" id="addButton">
-                Agregar
-            </button>
-        </form>
+                <div class="lista_options">
+                    <label for="taskInput">Introduce un nuevo elemento:</label>
 
-        <section aria-labelledby="listName">
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Agregar elemento a la lista"
+                    >
+                </div>
+
+                <div class="lista_buttons">
+                    <button type="submit" id="addButton">
+                        Agregar
+                    </button>
+                </div>
+
+            </form>
+            
             <h2 id="listName">Elementos de la lista:</h2>
+            
+            <div class="lista_display">
 
-            <ul id="taskList"></ul>
+
+                <ul id="taskList"></ul>
+
+            </div>
+
         </section>
 
     </main>

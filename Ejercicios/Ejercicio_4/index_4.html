@@ -14,18 +14,26 @@
         <h1>4 - Buscador de Denominaciones de Origen</h1>
     </header>
 
-    <main id="container">
+    <main class="container">
 
-        <label for="searchInput">Búsqueda:</label>
+        <section class="panel buscador">
 
-        <input
-            id="searchInput"
-            type="search"
-            aria-label="Buscar denominaciones de origen"
-            placeholder="Buscar denominaciones de origen"
-        >
+            <div class="buscador_options">
+                <label for="searchInput">Busca una Denominación de Origen:</label>
 
-        <ul id="wineList" aria-label="Resultados de búsqueda"></ul>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Buscar denominaciones de origen..."
+                    aria-label="Buscar denominaciones de origen"
+                >
+            </div>
+
+            <div class="buscador_display">
+                <ul id="wineList" aria-label="Resultados de búsqueda"></ul>
+            </div>
+
+        </section>
 
     </main>
 

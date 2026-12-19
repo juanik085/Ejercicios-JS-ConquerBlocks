@@ -14,18 +14,30 @@
         <h1>2 - Contador de clics</h1>
     </header>
 
-    <main id="container">
-        <article class="card">
-            <output id="counter" aria-live="polite">Clicks totales: 0</output>
-            
-            <button type="button" id="click-button">
-                ¡Suma un click!
-            </button>
-            
-            <button type="button" id="reset-button">
-                Reiniciar clicks
-            </button>
-        </article>
+    <main class="container">
+
+        <section class="panel contador">
+
+            <div class="contador_display">
+                <output id="counter" aria-live="polite">
+                    Clicks totales: 0
+                </output>
+            </div>
+
+            <div class="contador_buttons">
+
+                <button type="button" id="click-button">
+                    ¡Suma un click!
+                </button>
+
+                <button type="button" id="reset-button">
+                    Reiniciar clicks
+                </button>
+
+            </div>
+
+        </section>
+
     </main>
 
     <footer class="footer">

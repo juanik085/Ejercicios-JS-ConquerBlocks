@@ -14,15 +14,14 @@
         <h1>7 - Generador de contraseñas</h1>
     </header>
 
-    <main id="container">
+    <main class="container">
 
-        <section class="generador">
+        <section class="panel generador">
 
             <div class="gen_options">
-
                 <label for="longitud">Selecciona la longitud de tu contraseña:</label>
 
-                <select name="longitud" id="longitud">
+                <select name="longitud" class="longitud" id="longitud">
                     <option value="4">4 caracteres</option>
                     <option value="8">8 caracteres</option>
                     <option value="12" selected>12 caracteres</option>
@@ -30,17 +29,16 @@
                     <option value="18">18 caracteres</option>
                     <option value="24">24 caracteres</option>
                 </select>
-
             </div>
-
-            <button type="button" id="generar">Generar contraseña</button>
+            
+            <div class="gen_buttons">
+                <button type="button" id="generar">Generar contraseña</button>
+            </div>
 
             <div class="gen_display">
-
-                <output id="password">Contraseña</output>
-                
+                <output id="resultado" for="longitud">Contraseña</output>
             </div>
-
+            
         </section>
 
     </main>

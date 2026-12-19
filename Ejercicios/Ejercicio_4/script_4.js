@@ -186,11 +186,6 @@ const denominaciones = [
     "IGP Castelló"
 ];
 
-//Prueba de número de denominaciones
-console.log("denominaciones", denominaciones.length);
-
-
-
 const listaDO = document.getElementById("wineList");
 const searchInput = document.getElementById("searchInput");
 
@@ -208,7 +203,7 @@ searchInput.addEventListener("input", () => {
     const searchText = searchInput.value.toLowerCase();
     for (const li of listaDO.children) {
         if (li.textContent.toLowerCase().includes(searchText)) {
-            li.style.display = "flex";
+            li.style.display = "list-item";
         } else {
             li.style.display = "none";
         }

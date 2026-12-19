@@ -1,5 +1,5 @@
 /* ========================================
-    VARIABLES Y PALETA DE COLORES
+    PALETA DE COLORES
 ======================================== */
 
 :root {
@@ -10,148 +10,52 @@
     /* Colores base */
     --color-navy: #234166;
     --color-navy-hover: #1B3352;
-    --color-navy-soft: #E8EEF5;
-
     --color-timberland: #D89B28;
+    --color-timberland-dark: #986e2e;
     --color-timberland-hover: #BE841B;
-
     --color-beige: #ECD9A3;
-    --color-beige-hover: #E2CA85;
-
     --color-white: #FFFFFF;
     --color-border: #DFD8C5;
-
     --color-black: #14171A;
     --color-text-muted: #5A6577;
 
     /* Roles semánticos */
     --bg-page: var(--color-white);
-    --bg-surface: var(--color-beige);
-    --bg-dark: var(--color-black);
-
     --text-main: var(--color-black);
-    --text-secondary: var(--color-text-muted);
 
-    --accent-primary: var(--color-navy);
-    --accent-cta: var(--color-timberland);
-    --accent-cta-text: var(--color-black);
+    /* Medidas y sombras compartidas */
+    --panel-width: 336px;
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 4px 8px #23416633;
+    --shadow-md: 0 8px 16px #23416644;
+    --transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 
 /* ========================================
-    ESTILOS GENERALES
+    GENERAL
 ======================================== */
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+
     font-family: var(--font-body);
     background-color: var(--bg-page);
     color: var(--text-main);
-
-    display: flex;
-    flex-direction: column;
-
-    min-height: 100vh;
-    margin: 0;
 }
-
-.container {
-    width: 90%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 16px;
-    box-sizing: border-box;
-    flex: 1;
-}
-
-
-/* ========================================
-    TÍTULOS
-======================================== */
 
 h1 {
     font-family: var(--font-display);
     color: var(--color-navy);
     text-align: center;
-    font-size: 3rem;
+    font-size: 3rem;    
     font-weight: 800;
     margin: 32px 0;
 }
-
-h2 {
-    font-family: var(--font-display);
-    color: var(--color-navy);
-    text-align: center;
-    margin-top: 0;
-}
-
-
-/* ========================================
-    COMPONENTES REUTILIZABLES
-======================================== */
-
-/* Tarjetas */
-
-.card {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    box-shadow: 0 4px 8px #23416633;
-    box-sizing: border-box;
-}
-
-/* Campos de entrada */
-
-input {
-    width: 320px;
-    height: 40px;
-    padding: 8px 16px;
-    box-sizing: border-box;
-    font: 1rem var(--font-body);
-    text-align: center;
-}
-
-input::placeholder {
-    color: var(--color-text-muted);
-    opacity: 0.8;
-    font-style: italic;
-}
-
-/* Botones */
-
-button {
-    display: block;
-    margin: 20px auto;
-    padding: 12px 24px;
-
-    background-color: var(--color-navy);
-    color: var(--color-white);
-
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-
-    font-family: var(--font-body);
-    font-size: 1rem;
-    cursor: pointer;
-
-    box-shadow: 0 4px 8px #23416633;
-    transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-button[hidden] {
-    display:none;
-}
-
-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 16px #23416644;
-}
-
-button:active {
-    transform: translateY(1px);
-    box-shadow: 0 2px 4px #23416633;
-}
-
-/* Enlaces */
 
 a {
     color: var(--color-navy);
@@ -160,7 +64,7 @@ a {
 
 
 /* ========================================
-    CABECERA Y NAVEGACIÓN
+    HEADER
 ======================================== */
 
 #header {
@@ -177,40 +81,71 @@ a {
 #header h1 {
     grid-column: 2;
     margin: 0;
-    text-align: center;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 #header a {
     justify-self: start;
-
-    background-color: var(--color-navy);
-    color: var(--color-white);
-
     margin-left: 16px;
     padding: 8px;
 
+    background-color: var(--color-navy);
+    color: var(--color-white);
     border: 1px solid var(--color-border);
-    border-radius: 8px;
-
-    box-shadow: 0 4px 8px #23416633;
-    transition: transform 180ms ease, box-shadow 180ms ease;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
 }
 
 #header a:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 16px #23416644;
+    box-shadow: var(--shadow-md);
 }
 
 #header a:active {
     transform: translateY(1px);
-    box-shadow: 0 2px 4px #23416633;
     background-color: var(--color-navy-hover);
 }
 
 
 /* ========================================
-    ÍNDICE DE EJERCICIOS
+    CONTAINER
+======================================== */
+
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+    TARJETAS
+======================================== */
+
+.card {
+    background-color: var(--color-beige);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    box-sizing: border-box;
+}
+
+.container > .card {
+    width: 320px;
+    margin: 0 auto;
+}
+
+
+/* ========================================
+    INDEX PRINCIPAL
 ======================================== */
 
 .index_list {
@@ -219,6 +154,7 @@ a {
     gap: 16px;
     align-items: stretch;
 
+    width: 100%;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -240,14 +176,14 @@ a {
     justify-content: center;
     text-align: center;
 
-    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    transition: var(--transition), border-color 180ms ease;
 }
 
 .index_list a:hover .card,
 .index_list a:focus-visible .card {
     transform: translateY(-4px);
     border-color: var(--color-navy);
-    box-shadow: 0 8px 16px #23416644;
+    box-shadow: var(--shadow-md);
 }
 
 .index_list a:focus-visible {
@@ -258,6 +194,152 @@ a {
     transform: translateY(1px);
     box-shadow: 0 2px 4px #23416633;
 }
+
+
+/* ========================================
+    PANELES
+======================================== */
+
+.panel {
+    width: var(--panel-width);
+    padding: 24px;
+    box-sizing: border-box;
+
+    background-color: var(--color-navy);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.panel [class$="_options"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.panel label,
+.panel h2 {
+    margin-top: 16px;
+    text-align: center;
+    font-size: large;
+    font-weight: bold;
+    color: var(--color-white);
+}
+
+.panel input,
+.panel select,
+.panel textarea {
+    display: block;
+    width: 100%;
+    margin: 8px;
+    box-sizing: border-box;
+    font: 1rem var(--font-body);
+    text-align: center;
+    justify-content: center;
+}
+
+.panel [class$="_display"] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 64px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.panel output {
+    display: block;
+    width: 100%;
+    color: var(--color-black);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.panel [class$="_buttons"] {
+    display: flex;
+    gap: 8px;
+}
+
+.panel button {
+    width: 100%;
+    height: 56px;
+    margin: 8px 0;
+    padding: 8px;
+    box-sizing: border-box;
+
+    background-color: var(--color-timberland);
+    color: var(--color-black);
+    border-radius: var(--radius-sm);
+
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.panel [class$="_buttons"] button {
+    margin: 0;
+}
+
+
+/* ========================================
+    BOTONES E INPUTS
+======================================== */
+
+button {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 24px;
+
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-family: var(--font-body);
+    font-size: 1rem;
+    cursor: pointer;
+
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px #23416633;
+}
+
+input {
+    width: 320px;
+    height: 40px;
+    padding: 8px 16px;
+    box-sizing: border-box;
+    font: 1rem var(--font-body);
+    text-align: center;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.8;
+    font-style: italic;
+}
+
 
 /* ========================================
     FOOTER
@@ -272,12 +354,11 @@ a {
 
     width: 100%;
     box-sizing: border-box;
+    padding: 8px 32px;
+    margin-top: 36px;
 
     background-color: var(--color-navy);
     color: var(--color-white);
-
-    padding: 8px 32px;
-    margin-top: 36px;
 }
 
 .footer p {
@@ -290,7 +371,8 @@ a {
     gap: 16px;
 }
 
-.footer_info span {
+.footer_info span,
+.footer_github p span {
     font-size: x-large;
 }
 
@@ -300,239 +382,136 @@ a {
 }
 
 .footer_github a {
-    color: var(--color-white); 
+    color: var(--color-white);
     font-weight: bold;
-
 }
-
-.footer_github p span {
-    font-size: x-large;
-}
-
-/* ========================================
-    CONTENEDOR DE EJERCICIOS
-======================================== */
-
-#container {
-    flex: 1;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-#container .card {
-    width: 320px;
-    box-sizing: border-box;
-    margin: 0 auto;
-}
-
-/* ========================================
-    EJERCICIO 2 - CONTADOR DE CLICS
-======================================== */
-
-#counter {
-    width: 40%;
-    height: 120px;
-    margin: 0 auto;
-    padding: 16px;
-
-    font-family: var(--font-body);
-    font-size: 1.5rem;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-
 
 
 /* ========================================
-   EJERCICIO 3 - LISTA DINÁMICA
+    EJERCICIO 3 - LISTA DINÁMICA
 ======================================== */
 
-#listName {
-    font-size: 2rem;
-}
-
-#taskList {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
+.lista_display ul {
     width: 100%;
-    margin: 16px auto;
-    padding: 0;
-
+    padding-left: 16px;
     list-style: none;
-    font-family: var(--font-body);
-    font-size: 1rem;
 }
 
-#taskList li {
-    position: relative;
-
+.lista_display li {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-
-    width: 260px;
-    min-height: 64px;
-
-    padding: 8px;
-    margin-bottom: 16px;
-
-    background-color: var(--color-beige);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-
-    color: var(--color-black);
-    font-size: 1.2rem;
-
-    box-shadow: 0 3px 6px #23416622;
-}
-
-#taskList li button {
-    position: absolute;
-    right: 6px;
-
-    margin: 0;
-    padding: 4px 8px;
-
-    font-size: 0.8rem;
-}
-
-#taskForm label {
-    display: block;
+    gap: 16px;
+    width: 100%;
     margin-bottom: 8px;
-    text-align: center;
+    text-align: left;
+    position: relative;
+    padding-left: 16px;
+}
+
+.lista_display li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+}
+
+.lista_display li button {
+    width: auto;
+    min-width: 64px;
+    height: auto;
+    margin: 0;
+    flex-shrink: 0;
 }
 
 
 /* ========================================
-    EJERCICIO 4 - BUSCADOR EN TIEMPO REAL
+    EJERCICIO 4 - BUSCADOR DE DENOMINACIONES
 ======================================== */
 
-#wineList {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
+.buscador {
+    display: block;
+    width: 100%;
+}
+
+.buscador .buscador_display {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.buscador_display ul {
+    display: grid;
+    grid-template-columns: repeat(1fr);
+    gap: 12px;
 
     width: 100%;
-    margin: 16px auto;
+    margin: 0;
     padding: 0;
-
     list-style: none;
 }
 
-#wineList li {
+.buscador_display li {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
-    width: min(640px, 100%);
-    height: 64px;
+    min-height: 64px;
+    padding: 12px;
     box-sizing: border-box;
 
-    padding: 8px 16px;
-
     background-color: var(--color-beige);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-
     color: var(--color-black);
-    font-size: 1.2rem;
-    line-height: 1.2;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+
     text-align: center;
-
-    box-shadow: 0 3px 6px #23416622;
-}
-
-#searchInput {
-    margin: 16px;
+    font-weight: bold;
+    transition: var(--transition);
 }
 
 /* ========================================
-    EJERCICIO 5 - CALCULADORA SENCILLA
+    EJERCICIO 5 - CALCULADORA
 ======================================== */
 
-/* CONTENEDOR */
-
-.calculator {
-    width: 336px;
-    padding: 24px;
-    background-color: var(--color-navy);
-    border: 1px solid var(--color-border);
-    border-radius: 16px;
-    box-shadow: 0 8px 16px #23416644;
-    box-sizing: border-box;
-}
-
-/* PANTALLA */
-
-.calc_display {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 80px;
-    padding: 16px;
-    margin-bottom: 16px;
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    box-sizing: border-box;
-}
-
-.calc_result {
-    display: block;
-    color: var(--color-black);
-    font-size: 32px;
-    text-align: right;
-    overflow-wrap: anywhere;
-}
-
-/* TECLADO */
-
-.calc_buttons {
+.calculator .calc_buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
 }
 
-.calc_buttons button {
-    width: 100%;
-    height: 56px;
-    margin: 0;
-    padding: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 8px;
-    box-sizing: border-box;
+.calculator .calc_buttons button {
+    background-color: var(--color-beige);
 }
 
-/* BOTONES ESPECIALES */
-
-.calc_buttons .reset {
-    grid-column: span 2;
+.calculator .calc_buttons .delete,
+.calculator .calc_buttons .equal {
     background-color: var(--color-timberland);
-    color: var(--color-black);
 }
 
-.calc_buttons .delete,
-.calc_buttons .operation {
-    background-color: var(--color-navy-hover);
-    color: var(--color-white);
+.calculator .calc_buttons .reset {
+    background-color: var(--color-timberland-dark);
 }
 
-.calc_buttons .zero {
+.calculator .reset,
+.calculator .equal {
     grid-column: span 2;
 }
 
-.calc_buttons .equal {
-    background-color: var(--color-timberland);
-    color: var(--color-black);
+.calculator .calc_display {
+    justify-content: flex-end;
+}
+
+.calculator .calc_result {
+    text-align: right;
+    font-size: 1.75rem;
+}
+
+.calculator .reset,
+.calculator .delete {
+    background-color: var(--color-white);
 }
 
 
@@ -540,134 +519,51 @@ a {
     EJERCICIO 6 - TEMPORIZADOR
 ======================================== */
 
-/* CONTENEDOR */
-
-.temporizador {
-    width: 336px;
-    padding: 24px;
-    background-color: var(--color-navy);
-    border: 1px solid var(--color-border);
-    border-radius: 16px;
-    box-shadow: 0 8px 16px #23416644;
-    box-sizing: border-box;
+.temporizador .temp_buttons .iniciar {
+    background-color: var(--color-beige);
 }
 
-/* PANTALLA */
-
-.temp_display {
-    display: flex;
-    justify-content: center;
-    font-size: 32px;
-    text-align: center;
-    padding: 16px;
-    margin-bottom: 16px;
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-}
-
-.temp_time {
-    display: flex;
-    color: var(--color-black);
-    text-align: center;
-}
-
-/* TECLADO */
-
-.temp_buttons {
-    display: flex;
-    gap: 8px;
-}
-
-.temp_buttons button {
-    background-color: var(--color-timberland);
-    width: 100%;
-    height: 56px;
-    margin: 0;
-    padding: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 8px;
-    box-sizing: border-box;
+.temporizador .temp_buttons .reiniciar {
+    background-color: var(--color-timberland-dark);
 }
 
 
 /* ========================================
-    EJERCICIO 7 - GENERADOR DE CONTRASEÑAS
+    EJERCICIO 7 - GENERADOR CONTRASEÑAS
+======================================== */
+    
+.generador .gen_options select {
+    height: 32px;    
+}
+
+.generador .gen_buttons {
+    margin: 16px;
+}
+
+
+/* ========================================
+    EJERCICIO 8 - CONTADOR DE PALABRAS
 ======================================== */
 
-/* CONTENEDOR */
-
-.generador {
-    width: 336px;
-    padding: 24px;
-    background-color: var(--color-navy);
-    border: 1px solid var(--color-border);
-    border-radius: 16px;
-    box-shadow: 0 8px 16px #23416644;
-    box-sizing: border-box;
-}
-
-.gen_options {
+.contador .cont_display {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 16px;
 }
 
-.gen_options label {
-    margin-top: 16px;
-    text-align: center;
-    font-size: large;
-    font-weight: bold;
-    color: var(--color-white);
-}
-
-#longitud {
-    display: block;
-    margin: 8px;
-}
-
-/* PANTALLA */
-
-.gen_display {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.contador .cont_display output {
     width: 100%;
     min-height: 64px;
-    box-sizing: border-box;
-
-    font-size: 16px;
-    text-align: center;
     padding: 16px;
-    margin-bottom: 16px;
-
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-}
-
-#password {
-    display: block;
-    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--color-beige);
     color: var(--color-black);
-    text-align: center;
-    overflow-wrap: anywhere;
-    box-sizing: border-box;
+    font-weight: bold;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
 }
 
-/* TECLADO */
-
-.generador button {
-    background-color: var(--color-timberland);
-    width: 100%;
-    height: 56px;
-    margin: 8px 0;
-    padding: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 8px;
-    box-sizing: border-box;
+.contador .cont_options textarea {
+    padding-top: 2em;
 }

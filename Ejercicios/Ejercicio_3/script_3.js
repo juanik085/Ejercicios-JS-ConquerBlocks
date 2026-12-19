@@ -1,4 +1,4 @@
-console.log("JS conectado correctamente")
+console.log("JS conectado correctamente");
 
 const form = document.getElementById("taskForm");
 const input = document.getElementById("taskInput");
@@ -7,13 +7,13 @@ const list = document.getElementById("taskList");
 const items = [];
 
 form.addEventListener("submit", (event) => {
-    
+
     event.preventDefault();
 
-    console.log("Formulario enviado")
+    console.log("Formulario enviado");
 
     const taskText = input.value.trim();
-    const buttonText = "Eliminar"
+    const buttonText = "Eliminar";
 
     if (!taskText) return;
 
@@ -24,21 +24,20 @@ form.addEventListener("submit", (event) => {
 
     li.textContent = taskText;
     button.textContent = buttonText;
+    button.type = "button";
 
     li.appendChild(button);
     list.appendChild(li);
 
     button.addEventListener("click", () => {
+
         const index = Array.from(list.children).indexOf(li);
 
         items.splice(index, 1);
         list.removeChild(li);
+
     });
 
-    input.value = ""
-});
+    input.value = "";
 
-
-button.addEventListener("click", () => {
-   list.removeChild(li); 
 });
