@@ -24,7 +24,7 @@
     --text-main: var(--color-black);
 
     /* Medidas y sombras compartidas */
-    --panel-width: 336px;
+    --panel-width: 448px;
     --radius-sm: 8px;
     --radius-lg: 16px;
     --shadow-sm: 0 4px 8px #23416633;
@@ -168,7 +168,7 @@ a {
 }
 
 .index_list .card {
-    height: 120px;
+    height: 124px;
     padding: 16px;
 
     display: flex;
@@ -215,8 +215,8 @@ a {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 16px;
 }
 
 .panel label,
@@ -298,7 +298,7 @@ a {
 
 button {
     display: block;
-    margin: 20px auto;
+    margin: 24px auto;
     padding: 12px 24px;
 
     background-color: var(--color-navy);
@@ -326,7 +326,7 @@ button:active {
 
 input {
     width: 320px;
-    height: 40px;
+    height: 36px;
     padding: 8px 16px;
     box-sizing: border-box;
     font: 1rem var(--font-body);
@@ -355,7 +355,7 @@ textarea::placeholder {
     width: 100%;
     box-sizing: border-box;
     padding: 8px 32px;
-    margin-top: 36px;
+    margin-top: 32px;
 
     background-color: var(--color-navy);
     color: var(--color-white);
@@ -444,7 +444,7 @@ textarea::placeholder {
 .buscador_display ul {
     display: grid;
     grid-template-columns: repeat(1fr);
-    gap: 12px;
+    gap: 8px;
 
     width: 100%;
     margin: 0;
@@ -458,7 +458,7 @@ textarea::placeholder {
     justify-content: center;
 
     min-height: 64px;
-    padding: 12px;
+    padding: 8px;
     box-sizing: border-box;
 
     background-color: var(--color-beige);
@@ -540,6 +540,10 @@ textarea::placeholder {
     margin: 16px;
 }
 
+.generador .gen_display {
+    display:flex;
+    width: 100%;
+}
 
 /* ========================================
     EJERCICIO 8 - CONTADOR DE PALABRAS
